@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://sexy69.netlify.app/sitemap.xml
+License: https://sexy69.netlify.app/license.xml

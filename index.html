@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>Sexy69 Sex Shop | Juguetes, lencería y lubricantes</title>
+  <meta name="description" content="Catálogo de Sexy69 Sex Shop: juguetes para adultos, lencería y lubricantes. Mira precios y promociones y pide de forma discreta por WhatsApp. Solo mayores de 18 años.">
+  <meta name="robots" content="index, follow">
+  <meta name="rating" content="adult">
+  <meta name="theme-color" content="#0A0A0A">
+  <link rel="canonical" href="https://sexy69.netlify.app/">
+
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="es_CO">
+  <meta property="og:site_name" content="Sexy69 Sex Shop">
+  <meta property="og:title" content="Sexy69 Sex Shop | Juguetes, lencería y lubricantes">
+  <meta property="og:description" content="Mira el catálogo y pide de forma discreta por WhatsApp. Solo mayores de 18 años.">
+  <meta property="og:url" content="https://sexy69.netlify.app/">
+  <meta property="og:image" content="https://sexy69.netlify.app/img/og.jpg">
+
+  <link rel="icon" type="image/png" href="img/favicon.png">
+  <link rel="license" href="/license.xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+
+
+  <!-- Encabezado fijo -->
+  <header class="topbar" id="topbar">
+    <a href="#inicio" class="topbar-logo" aria-label="Sexy69 inicio">
+      <img src="img/logo.png" alt="Sexy69" width="900" height="510">
+    </a>
+    <!-- Categorías estáticas: se editan aquí, no en el Sheet -->
+    <nav class="cats" aria-label="Categorías">
+      <a href="#juguetes" class="pill" data-target="juguetes">Juguetes</a>
+      <a href="#lenceria" class="pill" data-target="lenceria">Lencería</a>
+      <a href="#lubricantes" class="pill" data-target="lubricantes">Lubricantes</a>
+    </nav>
+    <label class="search">
+      <span class="sr-only">Buscar productos</span>
+      <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg>
+      <input type="search" id="search" placeholder="Buscar..." autocomplete="off" maxlength="60">
+    </label>
+  </header>
+
+  <main>
+    <!-- Hero -->
+    <section class="hero" id="inicio">
+      <div class="hero-glow" aria-hidden="true"></div>
+      <img src="img/logo.png" alt="Sexy69 Sex Shop" class="hero-logo" width="900" height="510">
+      <h1 class="sr-only">Sexy69 Sex Shop: juguetes, lencería y lubricantes</h1>
+      <div class="hero-actions">
+        <a href="#catalogo" class="btn btn-neon">Ver catálogo</a>
+        <a href="#tiendas" class="btn btn-ghost">Tiendas</a>
+      </div>
+      <a href="#catalogo" class="scroll-hint" aria-label="Bajar al catálogo"><span></span></a>
+    </section>
+
+    <!-- Catálogo: una sección por categoría del encabezado.
+         data-cat debe coincidir con la columna "categoria" del Sheet (no importan tildes ni mayúsculas). -->
+    <div id="catalogo" class="catalog">
+      <section class="cat-section" id="juguetes" data-cat="Juguetes">
+        <div class="section-head"><h2>Juguetes</h2><span class="count"></span></div>
+        <div class="grid"></div>
+      </section>
+      <section class="cat-section" id="lenceria" data-cat="Lencería">
+        <div class="section-head"><h2>Lencería</h2><span class="count"></span></div>
+        <div class="grid"></div>
+      </section>
+      <section class="cat-section" id="lubricantes" data-cat="Lubricantes">
+        <div class="section-head"><h2>Lubricantes</h2><span class="count"></span></div>
+        <div class="grid"></div>
+      </section>
+      <p class="empty-search" id="emptySearch" hidden>No encontramos productos con esa búsqueda.</p>
+      <p class="load-error" id="loadError" hidden>No pudimos cargar el catálogo en este momento. Escríbenos por WhatsApp y te enviamos los productos.</p>
+    </div>
+    <!-- Tiendas: duplica el bloque <article> por cada tienda -->
+    <section class="stores" id="tiendas">
+      <div class="section-head"><h2>Tiendas</h2></div>
+      <div class="stores-grid">
+        <article class="store">
+          <h3>Sede principal</h3>
+          <p class="store-line">Dirección de la tienda, Barrio, Ciudad</p>
+          <p class="store-line muted">Lunes a sábado · 10:00 a. m. – 8:00 p. m.</p>
+          <a class="btn btn-ghost" href="https://maps.google.com/?q=Sexy69+Sex+Shop" target="_blank" rel="noopener">Cómo llegar</a>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <img src="img/logo.png" alt="Sexy69" width="900" height="510" loading="lazy">
+    <p>Compras discretas.</p>
+    <p class="copy">© <span id="year"></span> Sexy69 Sex Shop</p>
+  </footer>
+
+  <!-- Modal de producto -->
+  <div class="modal" id="modal" hidden>
+    <div class="modal-backdrop" data-close></div>
+    <div class="modal-box" role="dialog" aria-modal="true" aria-labelledby="mName">
+      <button type="button" class="modal-close" data-close aria-label="Cerrar">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>
+      </button>
+      <div class="modal-img"><img id="mImg" alt=""></div>
+      <div class="modal-info">
+        <span class="tag" id="mCat"></span>
+        <h3 id="mName"></h3>
+        <div class="prices">
+          <span class="old" id="mOld"></span>
+          <span class="now" id="mNow"></span>
+          <span class="badge-inline" id="mOff"></span>
+        </div>
+        <p class="desc" id="mDesc"></p>
+        <a class="btn btn-wa" id="mWa" href="#" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91C21.95 6.45 17.5 2 12.04 2m.01 18.15c-1.48 0-2.93-.4-4.2-1.15l-.3-.18-3.12.82.83-3.04-.2-.31a8.26 8.26 0 0 1-1.26-4.38c0-4.54 3.7-8.24 8.24-8.24 4.54 0 8.24 3.7 8.24 8.24 0 4.54-3.7 8.24-8.23 8.24m4.52-6.16c-.25-.12-1.47-.72-1.69-.81-.23-.08-.39-.12-.56.12-.17.25-.64.81-.78.97-.14.17-.29.19-.54.06-.25-.12-1.05-.39-1.99-1.23-.74-.66-1.23-1.47-1.38-1.72-.14-.25-.02-.38.11-.51.11-.11.25-.29.37-.43.12-.14.17-.25.25-.41.08-.17.04-.31-.02-.43-.06-.12-.56-1.34-.76-1.84-.2-.48-.41-.42-.56-.43h-.48c-.17 0-.43.06-.66.31-.22.25-.86.85-.86 2.07 0 1.22.89 2.4 1.01 2.56.12.17 1.75 2.67 4.24 3.74.59.26 1.05.41 1.41.52.59.19 1.13.16 1.56.1.48-.07 1.47-.6 1.67-1.18.21-.58.21-1.07.14-1.18-.06-.11-.22-.17-.47-.29"/></svg>
+          Pedir por WhatsApp
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Botón flotante de WhatsApp -->
+  <a href="#" class="wa-float js-wa" target="_blank" rel="noopener" aria-label="Escríbenos por WhatsApp">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.910-4.45 9.910-9.91C21.95 6.45 17.5 2 12.04 2m.01 18.15c-1.48 0-2.93-.4-4.2-1.15l-.3-.18-3.12.82.83-3.04-.2-.31a8.260 8.260 0 0 1-1.26-4.38c0-4.54 3.7-8.24 8.24-8.24 4.54 0 8.24 3.7 8.24 8.24 0 4.54-3.7 8.24-8.23 8.24m4.52-6.16c-.25-.12-1.47-.72-1.69-.81-.23-.08-.39-.12-.56.12-.17.25-.64.81-.78.97-.14.17-.29.19-.54.06-.25-.12-1.05-.39-1.99-1.23-.74-.66-1.23-1.47-1.38-1.72-.14-.25-.02-.38.11-.51.11-.11.25-.29.37-.43.12-.14.17-.25.25-.41.08-.17.04-.31-.02-.43-.06-.12-.56-1.34-.76-1.84-.2-.48-.41-.42-.56-.43h-.48c-.17 0-.43.06-.66.31-.22.25-.86.85-.86 2.07 0 1.22.89 2.4 1.01 2.56.12.17 1.75 2.67 4.24 3.74.59.26 1.05.41 1.41.52.59.19 1.13.16 1.56.1.48-.07 1.47-.6 1.67-1.18.21-.58.21-1.07.14-1.18-.06-.11-.22-.17-.47-.29"/></svg>
+  </a>
+</body>
+</html>
