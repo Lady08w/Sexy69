@@ -4,7 +4,7 @@
    CONFIGURACIÓN — lo único que hay que editar
    ========================================================= */
 const CONFIG = {
-  // Link del Google Sheet: Archivo > Compartir > Publicar en la web > CSV.
+  // Link del Google Sheet (compartido como "Cualquier persona con el enlace — Lector").
   // Si se deja vacío, el catálogo muestra los productos de ejemplo de abajo.
   SHEET_CSV_URL: 'https://docs.google.com/spreadsheets/d/1jose9qHa70pIoNm6XaquLe55TvjmkFRaJiThd5yqwSo/edit?usp=sharing',
 
